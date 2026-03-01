@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Code Tool Picker — Find Your Perfect AI Coding Assistant in 2026</title>
+<meta name="description" content="Interactive quiz to find the best AI coding tool for you. Compare Cursor, Windsurf, Claude Code, GitHub Copilot, Claude Code and more based on your needs, budget, and workflow.">
+<meta name="keywords" content="AI coding tool, Cursor vs Windsurf, Claude Code, GitHub Copilot, AI programming assistant, best AI IDE 2026, coding tool comparison">
+<meta property="og:title" content="AI Code Tool Picker — Find Your Perfect AI Coding Assistant">
+<meta property="og:description" content="Answer 5 quick questions and get a personalized AI coding tool recommendation.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://ai-code-tool-picker.vercel.app">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--card:#12121a;--border:#1e1e2e;--accent:#6c5ce7;--accent2:#a29bfe;--text:#e0e0e0;--muted:#888;--green:#00b894;--orange:#fdcb6e;--red:#e17055}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.container{max-width:680px;width:100%;padding:24px 16px}
+h1{font-size:1.8rem;text-align:center;margin:40px 0 8px;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.subtitle{text-align:center;color:var(--muted);margin-bottom:32px;font-size:.95rem}
+.progress{height:4px;background:var(--border);border-radius:2px;margin-bottom:24px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s ease;border-radius:2px}
+.question-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 24px;margin-bottom:16px;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.q-label{font-size:1.1rem;font-weight:600;margin-bottom:16px}
+.q-hint{font-size:.82rem;color:var(--muted);margin-bottom:12px}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:all .2s;font-size:.92rem;display:flex;align-items:center;gap:10px}
+.opt:hover{border-color:var(--accent);background:#16162a}
+.opt.selected{border-color:var(--accent);background:rgba(108,92,231,.12)}
+.opt-icon{font-size:1.2rem;flex-shrink:0}
+.nav{display:flex;gap:12px;margin-top:20px}
+.btn{flex:1;padding:12px;border:none;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-back{background:var(--border);color:var(--text)}
+.btn-next{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(108,92,231,.3)}
+.result-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 24px;margin-bottom:16px;animation:fadeIn .4s ease}
+.result-rank{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.rank-badge{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:#fff}
+.rank-1{background:linear-gradient(135deg,#6c5ce7,#a29bfe)}
+.rank-2{background:#444}
+.rank-3{background:#555}
+.tool-name{font-size:1.2rem;font-weight:700}
+.match-pct{font-size:.85rem;color:var(--accent2);margin-left:auto}
+.tool-desc{font-size:.88rem;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:.75rem;padding:4px 10px;border-radius:20px;background:rgba(108,92,231,.12);color:var(--accent2);border:1px solid rgba(108,92,231,.2)}
+.pricing{font-size:.85rem;color:var(--green);margin-bottom:8px}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.82rem}
+.pro,.con{padding:8px 10px;border-radius:8px;line-height:1.4}
+.pro{background:rgba(0,184,148,.08);color:var(--green)}
+.con{background:rgba(225,112,85,.08);color:var(--red)}
+.restart{text-align:center;margin-top:16px}
+.restart a{color:var(--accent2);cursor:pointer;text-decoration:underline;font-size:.9rem}
+footer{text-align:center;color:var(--muted);font-size:.78rem;padding:32px 16px;margin-top:auto}
+footer a{color:var(--accent2);text-decoration:none}
+@media(max-width:480px){h1{font-size:1.4rem}.container{padding:16px 12px}.question-card,.result-card{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="container" id="app">
+<h1>AI Code Tool Picker</h1>
+<p class="subtitle">Answer 5 quick questions. Get a personalized recommendation.</p>
+<div class="progress"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+<div id="content"></div>
+</div>
+<footer>
+  Built by <a href="https://github.com/lingyicaiai" target="_blank">lingyicaiai</a> &middot; Data updated March 2026 &middot; <a href="https://github.com/lingyicaiai/ai-code-tool-picker" target="_blank">Source</a>
+</footer>
+<script>
+const TOOLS=[
+{id:"cursor",name:"Cursor",price:"$20/mo (Pro) · $40/mo (Business)",desc:"The most popular AI-first IDE. Fork of VS Code with deep AI integration, multi-model support, and powerful agentic mode.",tags:["IDE","Multi-model","Agentic","VS Code fork"],pros:["Best-in-class autocomplete","Huge community & extensions","Multi-model (GPT-4o, Claude, etc.)"],cons:["Subscription can get pricey","Heavy resource usage","Closed source"],scores:{solo:9,team:8,budget_free:2,budget_mid:8,budget_high:9,beginner:7,advanced:9,frontend:9,backend:8,fullstack:9,refactor:9,greenfield:8,explore:7,terminal:5,ide:10,both:8}},
+{id:"windsurf",name:"Windsurf",price:"$15/mo (Pro) · $30/mo (Teams)",desc:"Agentic IDE by Codeium with Cascade — an AI that understands your entire codebase context and suggests multi-file changes.",tags:["IDE","Cascade AI","Context-aware","Affordable"],pros:["Great value for money","Cascade multi-file reasoning","Clean, fast UI"],cons:["Smaller ecosystem than Cursor","Newer, less battle-tested","Limited model choice"],scores:{solo:8,team:7,budget_free:3,budget_mid:9,budget_high:7,beginner:8,advanced:8,frontend:8,backend:8,fullstack:8,refactor:8,greenfield:9,explore:7,terminal:5,ide:9,both:7}},
+{id:"claude-code",name:"Claude Code",price:"Pay-per-use (~$5-50/session via API)",desc:"Anthropic's terminal-native coding agent. Lives in your terminal, understands your codebase, handles git workflows autonomously.",tags:["Terminal","Agentic","Pay-per-use","Anthropic"],pros:["No subscription lock-in","Incredible reasoning","Works with any editor"],cons:["API costs can spike","Terminal-only (no GUI)","Requires API key setup"],scores:{solo:9,team:6,budget_free:1,budget_mid:7,budget_high:8,beginner:4,advanced:10,frontend:7,backend:10,fullstack:8,refactor:10,greenfield:7,explore:9,terminal:10,ide:2,both:7}},
+{id:"copilot",name:"GitHub Copilot",price:"Free (2K completions) · $10/mo · $19/mo (Biz)",desc:"The OG AI coding assistant. Deep GitHub integration, works in VS Code, JetBrains, Neovim. Now with agent mode and multi-model.",tags:["VS Code","JetBrains","GitHub","Free tier"],pros:["Generous free tier","Works everywhere","GitHub ecosystem integration"],cons:["Autocomplete-focused","Agent mode still catching up","Less agentic than competitors"],scores:{solo:7,team:9,budget_free:9,budget_mid:8,budget_high:6,beginner:9,advanced:6,frontend:7,backend:7,fullstack:7,refactor:6,greenfield:7,explore:6,terminal:5,ide:8,both:7}},
+{id:"kiro",name:"Claude Code (AWS)",price:"Free preview · Pricing TBA",desc:"AWS's spec-driven AI IDE. Unique approach: generates specs and design docs before writing code. Built for production-quality output.",tags:["IDE","Spec-driven","AWS","Free preview"],pros:["Spec-first approach reduces bugs","Free during preview","AWS ecosystem integration"],cons:["Early stage, limited features","Spec workflow not for everyone","Smaller community"],scores:{solo:6,team:7,budget_free:8,budget_mid:6,budget_high:5,beginner:6,advanced:7,frontend:6,backend:7,fullstack:7,refactor:6,greenfield:8,explore:5,terminal:4,ide:8,both:6}},
+{id:"supermaven",name:"Supermaven / Codex",price:"Free tier · $10/mo (Pro)",desc:"Ultra-fast autocomplete with 1M token context. Now part of the Cursor ecosystem but also standalone. Lightning-fast suggestions.",tags:["Autocomplete","Fast","Large context","Free tier"],pros:["Fastest autocomplete","Huge context window","Affordable"],cons:["Less agentic capability","Autocomplete-focused","Being absorbed into Cursor"],scores:{solo:7,team:6,budget_free:7,budget_mid:8,budget_high:5,beginner:8,advanced:6,frontend:7,backend:7,fullstack:7,refactor:5,greenfield:6,explore:5,terminal:4,ide:7,both:6}},
+{id:"aider",name:"Aider",price:"Free (open source) + LLM API costs",desc:"Open-source terminal AI pair programmer. Works with any LLM (GPT-4, Claude, local models). Git-aware, multi-file editing.",tags:["Open source","Terminal","Any LLM","Git-aware"],pros:["Free & open source","Use any model","Great git integration"],cons:["Terminal only","Requires LLM API setup","Steeper learning curve"],scores:{solo:8,team:5,budget_free:6,budget_mid:7,budget_high:6,beginner:3,advanced:10,frontend:6,backend:9,fullstack:7,refactor:9,greenfield:7,explore:8,terminal:10,ide:1,both:6}}
+];
+const QUESTIONS=[
+{id:"team",label:"How do you work?",hint:"This helps us match collaboration features.",options:[
+{value:"solo",icon:"🧑‍💻",text:"Solo developer / indie hacker"},
+{value:"team",icon:"👥",text:"Part of a team (2+ devs)"}
+]},
+{id:"budget",label:"What's your budget?",hint:"Monthly spend you're comfortable with.",options:[
+{value:"budget_free",icon:"🆓",text:"Free or minimal ($0-5/mo)"},
+{value:"budget_mid",icon:"💰",text:"Moderate ($10-30/mo)"},
+{value:"budget_high",icon:"💎",text:"Whatever it takes ($30+/mo)"}
+]},
+{id:"experience",label:"Your coding experience?",hint:"We'll match complexity to your level.",options:[
+{value:"beginner",icon:"🌱",text:"Beginner / learning to code"},
+{value:"advanced",icon:"⚡",text:"Experienced developer"}
+]},
+{id:"focus",label:"What do you mainly build?",hint:"Different tools excel at different stacks.",options:[
+{value:"frontend",icon:"🎨",text:"Frontend / UI (React, Vue, CSS)"},
+{value:"backend",icon:"⚙️",text:"Backend / APIs (Node, Python, Go)"},
+{value:"fullstack",icon:"🔄",text:"Full-stack / a bit of everything"}
+]},
+{id:"style",label:"How do you prefer to work with AI?",hint:"IDE integration vs terminal power.",options:[
+{value:"ide",icon:"🖥️",text:"In my IDE — inline suggestions & chat"},
+{value:"terminal",icon:"⌨️",text:"In my terminal — command-line agent"},
+{value:"both",icon:"🔀",text:"Both — I switch between them"}
+]}
+];
+let answers={};let step=0;
+function render(){
+const pb=document.getElementById('progressBar');
+const ct=document.getElementById('content');
+if(step<QUESTIONS.length){
+pb.style.width=((step/QUESTIONS.length)*100)+'%';
+const q=QUESTIONS[step];
+let html=`<div class="question-card"><div class="q-label">${q.label}</div><div class="q-hint">${q.hint}</div><div class="options">`;
+q.options.forEach(o=>{
+const sel=answers[q.id]===o.value?'selected':'';
+html+=`<div class="opt ${sel}" onclick="pick('${q.id}','${o.value}')"><span class="opt-icon">${o.icon}</span>${o.text}</div>`;
+});
+html+=`</div></div><div class="nav">`;
+if(step>0)html+=`<button class="btn btn-back" onclick="back()">Back</button>`;
+html+=`<button class="btn btn-next" ${answers[q.id]?'':'disabled'} onclick="next()">Next</button></div>`;
+ct.innerHTML=html;
+}else{
+pb.style.width='100%';
+showResults(ct);
+}
+}
+function pick(qid,val){answers[qid]=val;render()}
+function next(){if(step<QUESTIONS.length)step++;render()}
+function back(){if(step>0)step--;render()}
+function showResults(ct){
+const scored=TOOLS.map(t=>{
+let s=0,w=0;
+Object.entries(answers).forEach(([qid,val])=>{
+const weight=qid==='budget'?2:1;
+s+=((t.scores[val]||5)*weight);
+w+=weight;
+});
+return{...t,score:Math.round((s/w/10)*100)};
+}).sort((a,b)=>b.score-a.score).slice(0,3);
+let html=`<div class="question-card" style="text-align:center;padding:20px"><div class="q-label">Your Top 3 Matches</div><div class="q-hint">Based on your workflow, budget, and preferences</div></div>`;
+scored.forEach((t,i)=>{
+html+=`<div class="result-card">
+<div class="result-rank">
+<div class="rank-badge rank-${i+1}">${i+1}</div>
+<div class="tool-name">${t.name}</div>
+<div class="match-pct">${t.score}% match</div>
+</div>
+<div class="tool-desc">${t.desc}</div>
+<div class="tags">${t.tags.map(tg=>`<span class="tag">${tg}</span>`).join('')}</div>
+<div class="pricing">${t.price}</div>
+<div class="pros-cons">
+<div class="pro">✓ ${t.pros[0]}<br>✓ ${t.pros[1]}</div>
+<div class="con">✗ ${t.cons[0]}<br>✗ ${t.cons[1]}</div>
+</div></div>`;
+});
+html+=`<div class="restart"><a onclick="restart()">Start over</a></div>`;
+ct.innerHTML=html;
+}
+function restart(){answers={};step=0;render()}
+render();
+</script>
+</body>
+</html>
